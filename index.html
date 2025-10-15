@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طلب المنتج</title>
+  <style>
+    body {
+      background-color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      width: 90%;
+      max-width: 500px;
+      background: #fff;
+      padding: 25px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    input[readonly] {
+      background-color: #f8f8f8;
+      color: green;
+      font-weight: bold;
+    }
+    .free-delivery {
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .message {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      color: green;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>تأكيد الطلب</h2>
+    <form id="orderForm">
+      <label>الاسم الكامل:</label>
+      <input type="text" name="name" required />
+      <label>رقم الهاتف:</label>
+      <input type="tel" name="phone" required />
+      <label>الولاية:</label>
+      <input type="text" name="wilaya" required />
+      <label>البلدية:</label>
+      <input type="text" name="baladia" required />
+      <label>الكمية الإجمالية:</label>
+      <input type="number" name="quantity" required />
+      <label>السعر الكلي:</label>
+      <input type="text" name="prix_total" required />
+      <label>التأكيد (Conformité):</label>
+      <input type="text" name="conformite" required />
+      <label>شركة التوصيل:</label>
+      <input type="text" name="livraison" value="التوصيل مجاني" readonly />
+      <div class="free-delivery">🚚 التوصيل مجاني في جميع الولايات</div>
+      <button type="submit">تأكيد الطلب</button>
+    </form>
+    <div class="message">✅ لقد تم تأكيد طلبك، سنتصل بك قريبًا، شكرًا لثقتك!</div>
+  </div>
+
+  <script>
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+
+      fetch("https://script.google.com/macros/s/AKfycbywDeJm55K60B31pMG37u4-rrT-hKDWR4raQMi7uA1NN3coiHiigIUwopEu2zB-NSEovA/exec", {
+        method: "POST",
+        body: formData
+      })
+      .then(response => response.text())
+      .then(() => {
+        form.style.display = "none";
+        document.querySelector(".message").style.display = "block";
+      })
+      .catch(error => {
+        alert("⚠️ حدث خطأ أثناء إرسال الطلب، يرجى المحاولة لاحقًا");
+        console.error("Fetch error:", error);
+      });
+    });
+  </script>
+</body>
+</html>
